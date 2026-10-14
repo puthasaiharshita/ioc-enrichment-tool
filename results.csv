@@ -1,0 +1,6 @@
+ioc,type,vt_malicious,vt_suspicious,vt_harmless,abuse_score,abuse_reports,verdict
+8.8.8.8,ip,0,0,53,0,237,CLEAN
+1.1.1.1,ip,0,0,57,0,124,CLEAN
+google.com,domain,1,0,60,,,SUSPICIOUS
+example.com,domain,0,0,61,,,CLEAN
+44d88612fea8a8f36de82e1278abb02f,md5,66,0,0,,,MALICIOUS
