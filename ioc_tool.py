@@ -1,4 +1,5 @@
 import csv
+import ipaddress
 import os
 import re
 import time
@@ -15,16 +16,22 @@ if not VT_KEY or not ABUSE_KEY:
     raise SystemExit
 
 # Patterns for each indicator type
-IP_PATTERN = re.compile(r"^(\d{1,3}\.){3}\d{1,3}$")
 MD5_PATTERN = re.compile(r"^[a-fA-F0-9]{32}$")
 SHA1_PATTERN = re.compile(r"^[a-fA-F0-9]{40}$")
 SHA256_PATTERN = re.compile(r"^[a-fA-F0-9]{64}$")
 DOMAIN_PATTERN = re.compile(r"^([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$")
 
-
+def is_ipv4(value):
+    """True only for a real IPv4 address, so 999.1.1.1 is rejected."""
+    try:
+        ipaddress.IPv4Address(value)
+        return True
+    except ValueError:
+        return False
+        
 def detect_type(ioc):
     """Return the type of an indicator as a string."""
-    if IP_PATTERN.match(ioc):
+    if is_ipv4(ioc):
         return "ip"
     if MD5_PATTERN.match(ioc):
         return "md5"
@@ -150,7 +157,7 @@ for position, ioc in enumerate(lines):
         "verdict": verdict,
     })
 
-        # Free VirusTotal key = about 4 lookups per minute
+    # Free VirusTotal key = about 4 lookups per minute
     if position < len(lines) - 1:
         print("  (waiting 16 seconds for the rate limit, please don't press anything...)")
         time.sleep(16)
