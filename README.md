@@ -85,7 +85,7 @@ ioc-enrichment-tool/
 - Tested on only 5 sample indicators.
 - The free VirusTotal key allows about 4 lookups per minute, so large lists are slow.
 - The verdict rules are simple and can give false positives, as with google.com.
-- The IP regex is basic and accepts values like 999.1.1.1.
+- IP addresses are checked with Python's `ipaddress` module, so invalid values like 999.1.1.1 are skipped as unknown. Only IPv4 is supported.
 - Error handling for 401, 404 and 429 is in the code, but I only tested successful runs.
 
 ## Ideas to improve
